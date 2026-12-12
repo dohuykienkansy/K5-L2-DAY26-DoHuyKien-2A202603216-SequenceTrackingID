@@ -1,0 +1,12 @@
+# Biên bản kiểm chéo
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P1 | STT 4 → STT 1 (Self-QC) | 2 | Car đỗ lề trái thứ nhất (Renault Clio) | Đáy cuboid cao hơn mặt đường ~0,18 m trên hình chiếu Side do chưa hạ sát điểm mặt đường cạnh lốp | Đã hạ cao độ tâm `z` thêm `-0,18 m` để đáy chạm sát mặt đường |
+| P1 | STT 1 → STT 2 (Self-QC gối 1–2) | 4 | Car đỗ lề trái thứ hai (Mercedes A-Class) | Khúc 1 vẽ thiếu chiều dài đuôi xe bị khuất (`3,18 m` so với `3,88 m` ở khúc 2, lệch > 15% trong `khac_biet_p1.csv`) | Đã kéo đủ chiều dài thật `3,88 m` về phía đuôi xe ở khúc 1, khớp khít khúc 2 |
+| P1 | STT 2 → STT 3 (Self-QC gối 2–3) | 9 | Car đỗ lề trái thứ ba (Mercedes SLK) | Khúc 3 bỏ sót xe đỗ xa bị che một phần sau xe thứ hai (24 điểm LiDAR, `occlusion=2`), báo `chỉ người 2 gán` | Đã bổ sung cuboid `Car` kích thước `4,06 × 1,76 × 1,32 m`, `occlusion=2` tại Frame 9 của khúc 3 |
+| P1 | STT 2 → STT 3 (Self-QC gối 2–3) | 9 | Pedestrian giữa nhóm 3 người ngược chiều (`Y≈-4,6 m`) | Mũi hướng khối ở khúc 2 lệch ~18,9° so với hướng di chuyển ngược chiều `-X` ở khúc 3 (> 15°) | Đã căn lại góc `rz = -3,09 rad` theo đúng quỹ đạo đi bộ từ Frame 10 về Frame 8 |
+| P1 | STT 3 → STT 4 (Self-QC gối 3–4) | 15 | Truck (xe buýt lớn phía trước giữa làn) | Khúc 3 ước lượng chiều dài `8,16 m` ngắn hơn chiều dài chuẩn `10,20 m` ở khúc 4 (lệch > 15% trong `khac_biet_p1.csv`) | Đã đồng bộ chiều dài thật `10,20 m` tính từ mặt phẳng đuôi xe về phía `+X` ở khúc 3 |
+| P2 | STT 1 → STT 2 (Self-QC gối 1–2) | 4 & 9 | Pedestrian áo trắng ngoài nắng bên phải (`gid=13`) | Bị cột đèn/người trước che khuất thoáng qua tại đúng Frame gối 4 và 9 nên khúc 2 gộp sót 2 đầu gối và cấp nhầm `gid=21` thay vì nối `gid=13` | Đã đổi về `gid=13`, bổ sung keyframe nội suy bật `Occluded (Q)` tại Frame 4 và Frame 9 ở khúc 2 |
+| P2 | STT 2 → STT 3 (Self-QC gối 2–3) | 9 | Pedestrian áo khoác nâu đậm bên phải (`gid=9`) | Chỉ xuất hiện đúng 1 frame cuối (`Frame 9`) trong khúc 3 (dạng `CUBOID SHAPE`) nên quên mở `DETAILS` điền `gid`, báo `khác gid: 9 / ?` | Đã điền `gid=9` vào `DETAILS` của `CUBOID SHAPE` tại Frame 9 trong `nop_bai/p2/3.json` |
+| P2 | STT 3 → STT 4 (Self-QC gối 3–4) | 15 | Pedestrian áo trắng ngoài nắng bên phải (`gid=13`) | Chỉ còn xuất hiện ở đúng 1 frame biên (`Frame 15`) trong khúc 4 trước khi rời mép phải ảnh nên để trống `gid`, báo `khác gid: 13 / ?` | Đã điền `gid=13` vào `DETAILS` của `CUBOID SHAPE` tại Frame 15 trong `nop_bai/p2/4.json` |
